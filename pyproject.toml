@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wsusaudit"
+version = "1.0.0"
+description = "Audit Windows Server Update Services: servers that serve updates over HTTP, the Group Policy that points clients at http:// (SYSTEM code execution for anyone who can intercept the traffic), user-proxy detection, disabled certificate pinning — and the WSUS web services that CVE-2025-59287 targets."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "BegdeBekir"}]
+keywords = ["pentest", "security", "network", "wsus", "windows-update", "group-policy", "wsuspect", "cve-2025-59287"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Environment :: Console",
+    "Intended Audience :: Information Technology",
+    "Topic :: Security",
+    "Topic :: System :: Networking",
+]
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.urls]
+Homepage = "https://github.com/BegdeBekir/WSUSAudit"
+Issues = "https://github.com/BegdeBekir/WSUSAudit/issues"
+
+[project.scripts]
+wsusaudit = "wsusaudit.cli:main"
+
+[tool.setuptools]
+packages = ["wsusaudit"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
