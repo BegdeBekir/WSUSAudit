@@ -4,6 +4,10 @@
 
 **Audit Windows Server Update Services: servers that serve updates over HTTP, the Group Policy that points clients at http:// (SYSTEM code execution for anyone who can intercept the traffic), user-proxy detection, disabled certificate pinning — and the WSUS web services that CVE-2025-59287 targets.**
 
+![WSUSAudit — a real run](docs/demo.svg)
+
+<sub>A real run, recorded for this README — where it ran is in the window title and under [Tested against](#tested-against).</sub>
+
 A WSUS server reached over plain HTTP is one of the shortest paths to SYSTEM in an internal test: update metadata
 is not authenticated, so whoever sits on the path (ARP spoofing, mitm6, WPAD) can tell clients to install a
 Microsoft-signed binary such as PsExec with any arguments. Whether that works is decided by the client policy, so
